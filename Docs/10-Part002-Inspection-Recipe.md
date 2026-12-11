@@ -129,3 +129,5 @@ The dropdown gets `PART-002` from that entry. **Inspect** uses the selected reci
 2. Replay your held-out PART-002 images. Confirm GOOD stays clear and NG shows the defect name and box at the calibrated location. A frame with a different size should show **REVIEW**.
 3. Select PART-001 and repeat one GOOD and one NG inspection. Confirm the result name, camera view, and box follow the Part001 recipe.
 4. Test both parts using the live camera and the intended fixtures. Compare the verdicts and box positions with the QA labels before using either recipe for automatic decisions.
+
+The WinForms wiring check used synthetic PART-002 frames and an ONNX test model. The same Inspect handler showed GOOD, drew the NG box at the expected coordinates, and sent a wrong-size frame to REVIEW. Switching the dropdown back to PART-001 processed a real Part001 NG photo with its existing model.
