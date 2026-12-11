@@ -86,7 +86,6 @@
             lblSampleStatus = new Label();
             LastInspectionBox = new PictureBox();
             button1 = new Button();
-            InspectPart001Btn = new Button();
             ((System.ComponentModel.ISupportInitialize)Frame).BeginInit();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -695,7 +694,7 @@
             NewSampleBtn.FlatStyle = FlatStyle.Flat;
             NewSampleBtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             NewSampleBtn.ForeColor = Color.White;
-            NewSampleBtn.Location = new Point(842, 708);
+            NewSampleBtn.Location = new Point(727, 709);
             NewSampleBtn.Name = "NewSampleBtn";
             NewSampleBtn.Size = new Size(113, 35);
             NewSampleBtn.TabIndex = 33;
@@ -758,15 +757,6 @@
             button1.Text = "Inspect";
             button1.UseVisualStyleBackColor = false;
             // 
-            // InspectPart001Btn
-            // 
-            InspectPart001Btn.Location = new Point(884, 65);
-            InspectPart001Btn.Name = "InspectPart001Btn";
-            InspectPart001Btn.Size = new Size(75, 23);
-            InspectPart001Btn.TabIndex = 39;
-            InspectPart001Btn.Text = "button2";
-            InspectPart001Btn.UseVisualStyleBackColor = true;
-            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -774,7 +764,6 @@
             AutoSize = true;
             BackColor = Color.FromArgb(13, 28, 66);
             ClientSize = new Size(1158, 758);
-            Controls.Add(InspectPart001Btn);
             Controls.Add(button1);
             Controls.Add(LastInspectionBox);
             Controls.Add(lblSampleStatus);
@@ -901,6 +890,5 @@
         private PictureBox LastInspectionBox;
         private Button button1;
         private Label InspectionDetailLbl;
-        private Button InspectPart001Btn;
     }
 }

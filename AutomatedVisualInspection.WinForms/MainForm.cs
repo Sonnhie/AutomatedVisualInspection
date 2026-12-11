@@ -1,12 +1,16 @@
 using AutomatedVisualInspection.Core.Interfaces;
 using AutomatedVisualInspection.Vision.Cameras;
+using AutomatedVisualInspection.Vision.Detectors;
 using OpenCvSharp;
+using OpenCvSharp.Extensions;
 
 namespace AutomatedVisualInspection.WinForms
 {
     public partial class MainForm : Form
     {
         private readonly ICameraService _cameraService = new CameraService();
+        private bool _previewInFlight;
+        private int _previewGeneration;
         private string? _physicalPartId;
 
         private string? _currentPartNumber;
@@ -48,14 +52,20 @@ namespace AutomatedVisualInspection.WinForms
                 return;
             }
 
+            bool resumePreview = PreviewTimer.Enabled;
+            StopPreview();
+            ReplaceFrameImage(null);
             if (!_cameraService.Connect(cameraIndex))
             {
                 CameraStatusLbl.Text = $"●  Camera could not open at index {cameraIndex}";
+                CameraStatusLbl.ForeColor = Color.Red;
                 return;
             }
 
             CameraStatusLbl.Text = $"●  Camera Connected at index {cameraIndex}";
             CameraStatusLbl.ForeColor = Color.Lime;
+            if (resumePreview)
+                StartPreview();
         }
 
         private void ManualCaptureBtn_Click_1(object sender, EventArgs e)
@@ -108,7 +118,8 @@ namespace AutomatedVisualInspection.WinForms
                         $"Captured {viewName}. " +
                         "Prepare the next view.";
                 }
-                ShowFrame(frame);
+                if (!PreviewTimer.Enabled)
+                    ShowFrame(frame);
             }
             catch (Exception ex)
             {
@@ -132,23 +143,23 @@ namespace AutomatedVisualInspection.WinForms
             NewSampleBtn.Enabled = true;
         }
 
-        private bool TryShowFrame()
+        private Bitmap? ReadPreviewImage()
         {
-            if (_cameraService == null || !_cameraService.IsConnected)
+            byte[]? bytes = _cameraService.CaptureFrame();
+            if (bytes is not { Length: > 0 })
+                return null;
+
+            using var preview = Cv2.ImDecode(bytes, ImreadModes.Color);
+            if (preview.Empty())
+                return null;
+
+            if (PartPresenceDetector.FindBounds(preview) is { } bounds)
             {
-                return false;
+                int thickness = Math.Max(3, Math.Max(preview.Cols, preview.Rows) / 180);
+                Cv2.Rectangle(preview, bounds, new Scalar(0, 255, 0), thickness);
             }
 
-            byte[]? frame = _cameraService.CaptureFrame();
-
-            if (frame == null || frame.Length == 0)
-            {
-                CameraStatusLbl.Text = $"●  Could not captue the frame";
-                return false;
-            }
-
-            ShowFrame(frame);
-            return true;
+            return BitmapConverter.ToBitmap(preview);
         }
 
         private void ShowFrame(byte[] pngBytes)
@@ -156,39 +167,107 @@ namespace AutomatedVisualInspection.WinForms
             using var stream = new MemoryStream(pngBytes);
             using var image = Image.FromStream(stream);
 
+            ReplaceFrameImage(new Bitmap(image));
+        }
+
+        private void ReplaceFrameImage(Image? image)
+        {
             var oldImage = Frame.Image;
-            Frame.Image = new Bitmap(image);
+            Frame.Image = image;
             oldImage?.Dispose();
         }
 
 
         private void StopBtn_Click(object sender, EventArgs e)
         {
-            PreviewTimer.Stop();
+            if (!PreviewTimer.Enabled)
+                return;
+
+            StopPreview();
+            CameraStatusLbl.Text = "●  Preview stopped";
+            CameraStatusLbl.ForeColor = Color.DarkOrange;
         }
 
         private void DisconnectBtn_Click(object sender, EventArgs e)
         {
-            PreviewTimer.Stop();
+            StopPreview();
             _cameraService.Disconnect();
-            var oldImage = Frame.Image;
-            Frame.Image = null;
-            oldImage?.Dispose();
+            ReplaceFrameImage(null);
             CameraStatusLbl.Text = "●  Disconnected";
             CameraStatusLbl.ForeColor = Color.Red;
         }
 
-        private void PreviewTimer_Tick(object sender, EventArgs e)
+        private async void PreviewTimer_Tick(object sender, EventArgs e)
         {
-            if (!TryShowFrame())
+            if (_previewInFlight || !PreviewTimer.Enabled)
+                return;
+
+            int generation = _previewGeneration;
+            _previewInFlight = true;
+            Bitmap? image = null;
+            string? error = null;
+            try
             {
-                PreviewTimer.Stop();
+                image = await Task.Run(ReadPreviewImage);
+            }
+            catch (Exception ex)
+            {
+                error = ex.Message;
+            }
+            finally
+            {
+                _previewInFlight = false;
+            }
+
+            if (IsDisposed || Disposing || generation != _previewGeneration || !PreviewTimer.Enabled)
+            {
+                image?.Dispose();
+                return;
+            }
+
+            ReplaceFrameImage(image);
+            if (error is not null)
+            {
+                StopPreview();
+                CameraStatusLbl.Text = $"●  Camera preview error: {error}";
+                CameraStatusLbl.ForeColor = Color.Red;
+            }
+            else if (image is null)
+            {
+                CameraStatusLbl.Text = "●  Waiting for camera frame";
+                CameraStatusLbl.ForeColor = Color.DarkOrange;
+            }
+            else
+            {
+                CameraStatusLbl.Text = "●  Live camera";
+                CameraStatusLbl.ForeColor = Color.Lime;
             }
         }
 
         private void StartBtn_Click(object sender, EventArgs e)
         {
+            if (!_cameraService.IsConnected)
+            {
+                CameraStatusLbl.Text = "●  Connect the camera first";
+                CameraStatusLbl.ForeColor = Color.Red;
+                return;
+            }
+
+            if (!PreviewTimer.Enabled)
+                StartPreview();
+        }
+
+        private void StartPreview()
+        {
+            CameraStatusLbl.Text = "●  Starting camera preview";
+            CameraStatusLbl.ForeColor = Color.DarkOrange;
             PreviewTimer.Start();
+        }
+
+        private void StopPreview()
+        {
+            PreviewTimer.Stop();
+            _previewGeneration++;
         }
 
         private void NewSampleBtn_Click(object sender, EventArgs e)

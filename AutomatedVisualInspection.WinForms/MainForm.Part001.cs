@@ -36,9 +36,9 @@ public partial class MainForm
 
         try
         {
-            // Capture on the same UI thread as PreviewTimer so reads do not overlap.
+            // The camera service serializes this read with live preview reads.
             byte[]? snapshot = _cameraService.CaptureFrame();
-            if (snapshot is null || snapshot.Length == 0)
+            if (snapshot is not { Length: > 0 })
             {
                 ShowPart001Inspection(new(Part001Verdict.Review, null, null, "No camera frame was returned."));
                 return;
@@ -110,6 +110,8 @@ public partial class MainForm
 
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
+        StopPreview();
+        ReplaceFrameImage(null);
         if (!_part001Busy)
             _part001Inspector?.Dispose();
         LastInspectionBox.Image?.Dispose();

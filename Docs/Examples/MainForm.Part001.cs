@@ -36,7 +36,7 @@ public partial class MainForm
 
         try
         {
-            // Capture on the same UI thread as PreviewTimer so reads do not overlap.
+            // The camera service serializes this read with live preview reads.
             byte[]? snapshot = _cameraService.CaptureFrame();
             if (snapshot is null || snapshot.Length == 0)
             {

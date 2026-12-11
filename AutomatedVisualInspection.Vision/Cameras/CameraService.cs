@@ -1,60 +1,59 @@
 ﻿using AutomatedVisualInspection.Core.Interfaces;
 using OpenCvSharp;
-using System;
-using System.Collections.Generic;
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices.Marshalling;
-using System.Text;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace AutomatedVisualInspection.Vision.Cameras
 {
     public class CameraService : ICameraService
     {
-        private VideoCapture? _capture;
+        private readonly object _captureGate = new();
+        private volatile VideoCapture? _capture;
 
-        public bool IsConnected => _capture?.IsOpened() == true;
+        public bool IsConnected => _capture is not null;
 
         public bool Connect(int cameraIndex = 0)
         {
-            Disconnect();
-
-            _capture = new VideoCapture(cameraIndex, VideoCaptureAPIs.MSMF);
-
-            if (!_capture.IsOpened())
+            lock (_captureGate)
             {
-                Disconnect();
-                return false;
+                ReleaseCapture();
+                var capture = new VideoCapture(cameraIndex, VideoCaptureAPIs.MSMF);
+                if (!capture.IsOpened())
+                {
+                    capture.Dispose();
+                    return false;
+                }
+
+                _capture = capture;
+                return true;
             }
-
-            //_capture.Set(VideoCaptureProperties.FrameHeight, 720);
-            //_capture.Set(VideoCaptureProperties.FrameWidth, 1280);
-            //_capture.Set(VideoCaptureProperties.Fps, 60);
-
-            return true;
         }
 
         public byte[]? CaptureFrame()
         {
-            if (!IsConnected) return null;
+            if (!IsConnected)
+                return null;
 
             using var frame = new Mat();
-
-            if (!_capture!.Read(frame) || frame.Empty()) return null;
-
-            if(!Cv2.ImEncode(".png", frame, out byte[] pngBytes))
+            lock (_captureGate)
             {
-                return null;
+                var capture = _capture;
+                if (capture is null || !capture.Read(frame) || frame.Empty())
+                    return null;
             }
-           
-            return pngBytes;
+
+            return Cv2.ImEncode(".png", frame, out byte[] pngBytes) ? pngBytes : null;
         }
 
         public void Disconnect()
         {
-            _capture?.Release();
-            _capture?.Dispose();
+            lock (_captureGate)
+                ReleaseCapture();
+        }
+
+        private void ReleaseCapture()
+        {
+            var capture = _capture;
             _capture = null;
+            capture?.Dispose();
         }
 
         public void Dispose()

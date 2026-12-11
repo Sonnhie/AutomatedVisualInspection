@@ -58,12 +58,12 @@ InitializePart001Inspection();
 
 The method subscribes to `InspectPart001Btn.Click` once. If the Designer already created a Click handler for your new button, clear that old event binding in the Properties window. The new partial class uses the existing `_cameraService` and `PreviewTimer` from `MainForm.cs`.
 
-When you click the button, `CaptureFrame()` runs on the same UI thread as the preview timer so camera reads stay sequential. The classifier and box drawing run on a background task. After `await`, the click handler updates `LastInspectionBox` and disposes its previous image. The left `Frame` continues displaying the feed, and the right image stays with its verdict and box until the next inspection. [WinForms UI-thread guidance](https://learn.microsoft.com/en-us/dotnet/desktop/winforms/controls/how-to-make-thread-safe-calls)
+When you click the button, the inspection captures a fresh frame and runs the classifier on a background task. The camera service handles one camera read at a time. The left `Frame` displays fresh camera frames with the green part outline, and the right `LastInspectionBox` holds the captured result and its verdict until the next inspection. [WinForms UI-thread guidance](https://learn.microsoft.com/en-us/dotnet/desktop/winforms/controls/how-to-make-thread-safe-calls)
 
 ## 5. Test it
 
 1. Build the solution. Confirm the WinForms build output contains `AIModels/part001-tab-classifier.onnx`.
-2. Run the form. Choose the camera port, click **Connect**, and click **Start**. Confirm the left PictureBox shows a live preview.
+2. Run the form. Choose the camera port, click **Connect**, and click **Start**. The live preview draws a green box when it finds a complete light-colored part on the green fixture.
 3. Point the camera at the upright tab side of Part001 and click **Inspect Part001**. The right PictureBox should update once. Move the part and verify that the left feed continues moving while the right snapshot stays fixed.
 4. Try a GOOD part, then an NG part. GOOD should show the snapshot and score. NG should display **FullLock** and a red rectangle over the flush left edge and shoulder.
 5. If the result is **REVIEW** with a frame-size message, check the actual frame size and orientation from the camera. The sample uses the `1536 × 2048` upright view calibrated in the [Part001 inspection guide](07-Part001-Inspection-Guide.md). For a camera that delivers `1920 × 1080`, verify a new crop against recorded images from that setup before applying the classifier.
