@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="AutomatedVisualInspection.CameraTest/AutomatedVisualInspection.CameraTest.csproj" Id="ebdec563-ff9d-46cc-a678-5b994128624e" />
+  <Project Path="AutomatedVisualInspection.Core/AutomatedVisualInspection.Core.csproj" />
+  <Project Path="AutomatedVisualInspection.Infrastructure/AutomatedVisualInspection.Infrastructure.csproj" />
+  <Project Path="AutomatedVisualInspection.Test/AutomatedVisualInspection.Test.csproj" />
+  <Project Path="AutomatedVisualInspection.Vision/AutomatedVisualInspection.Vision.csproj" />
+  <Project Path="AutomatedVisualInspection.WinForms/AutomatedVisualInspection.WinForms.csproj" />
+</Solution>

@@ -1,0 +1,17 @@
+{
+  "frameWidth": null,
+  "frameHeight": null,
+  "crop": {
+    "x": null,
+    "y": null,
+    "size": null
+  },
+  "ngBox": {
+    "x": null,
+    "y": null,
+    "width": null,
+    "height": null
+  },
+  "inputSize": 320,
+  "defectName": null
+}
