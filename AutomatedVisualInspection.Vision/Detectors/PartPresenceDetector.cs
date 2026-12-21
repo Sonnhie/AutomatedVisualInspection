@@ -5,8 +5,9 @@ namespace AutomatedVisualInspection.Vision.Detectors;
 public static class PartPresenceDetector
 {
     private const int MaxAnalysisSide = 640;
-    private const double MinimumGreenFraction = 0.10;
+    private const double MinimumGreenFraction = 0.05;
     private const double MinimumPartFraction = 0.005;
+    private const int MaximumPartSaturation = 30;
 
     // Finds a complete light-colored part on the green inspection fixture.
     public static Rect? FindBounds(Mat frame)
@@ -33,7 +34,8 @@ public static class PartPresenceDetector
 
         using var light = new Mat();
         using var kernel = Cv2.GetStructuringElement(MorphShapes.Rect, new Size(3, 3));
-        Cv2.InRange(hsv, new Scalar(0, 0, 140), new Scalar(179, 65, 255), light);
+        // Keep the neutral plastic and exclude color-tinted reflections that can join its outline.
+        Cv2.InRange(hsv, new Scalar(0, 0, 140), new Scalar(179, MaximumPartSaturation, 255), light);
         Cv2.MorphologyEx(light, light, MorphTypes.Close, kernel);
 
         using var labels = new Mat();

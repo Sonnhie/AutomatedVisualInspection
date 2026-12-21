@@ -10,21 +10,35 @@ namespace AutomatedVisualInspection.Vision.Cameras
 
         public bool IsConnected => _capture is not null;
 
-        public bool Connect(int cameraIndex = 0)
+        public bool Connect()
         {
+
+            int[] cameraIndex = { 0, 1, 2};
             lock (_captureGate)
             {
-                ReleaseCapture();
-                var capture = new VideoCapture(cameraIndex, VideoCaptureAPIs.MSMF);
-                if (!capture.IsOpened())
+                
+                foreach (var index in cameraIndex)
                 {
-                    capture.Dispose();
-                    return false;
+                    ReleaseCapture();
+                    if (TryConnect(index))
+                        return true;
                 }
-
-                _capture = capture;
-                return true;
             }
+
+            ReleaseCapture();
+            return false;
+        }
+
+        private bool TryConnect(int index)
+        {
+            var capture = new VideoCapture(index, VideoCaptureAPIs.MSMF);
+            if (!capture.IsOpened())
+            {
+                capture.Dispose();
+                return false;
+            }
+            _capture = capture;
+            return true;
         }
 
         public byte[]? CaptureFrame()
@@ -46,7 +60,7 @@ namespace AutomatedVisualInspection.Vision.Cameras
         public void Disconnect()
         {
             lock (_captureGate)
-                ReleaseCapture();
+            ReleaseCapture();
         }
 
         private void ReleaseCapture()

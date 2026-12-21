@@ -31,71 +31,66 @@
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             Frame = new PictureBox();
-            label1 = new Label();
             panel1 = new Panel();
             InspectionDetailLbl = new Label();
             InspectionVerdictLbl = new Label();
             label3 = new Label();
             panel2 = new Panel();
+            label2 = new Label();
+            label5 = new Label();
             label11 = new Label();
             label10 = new Label();
-            label9 = new Label();
+            Lbl_CycleTime = new Label();
             label8 = new Label();
-            label7 = new Label();
+            Lbl_DefectName = new Label();
             label6 = new Label();
-            panel3 = new Panel();
-            label13 = new Label();
-            label12 = new Label();
             ConnectBtn = new Button();
-            ManualCaptureBtn = new Button();
             DisconnectBtn = new Button();
             CameraStatusLbl = new Label();
-            StartBtn = new Button();
-            StopBtn = new Button();
-            dataGridView1 = new DataGridView();
+            dvgInspectionResult = new DataGridView();
             panel4 = new Panel();
-            label19 = new Label();
+            Lbl_TotalInspected = new Label();
             label15 = new Label();
             panel5 = new Panel();
-            label20 = new Label();
+            Lbl_Good = new Label();
             label16 = new Label();
             panel6 = new Panel();
-            label21 = new Label();
+            Lbl_NG = new Label();
             label17 = new Label();
             panel7 = new Panel();
-            label22 = new Label();
+            Lbl_Yield = new Label();
             label18 = new Label();
             label14 = new Label();
-            label23 = new Label();
             PartNumbercmb = new ComboBox();
-            comboBox2 = new ComboBox();
             label24 = new Label();
-            label25 = new Label();
             button6 = new Button();
             button7 = new Button();
-            button8 = new Button();
+            BtnRecipeSetup = new Button();
             button9 = new Button();
             button10 = new Button();
-            button11 = new Button();
-            CameraPortCmb = new ComboBox();
-            label2 = new Label();
+            BtnTrainModel = new Button();
             PreviewTimer = new System.Windows.Forms.Timer(components);
-            NewSampleBtn = new Button();
             lblCurrentView = new Label();
             lblPhysicalPartId = new Label();
             lblSampleStatus = new Label();
             LastInspectionBox = new PictureBox();
+            InspectBtn = new Button();
             button1 = new Button();
+            DatasetCaptureBtn = new Button();
+            panel3 = new Panel();
+            label1 = new Label();
+            label4 = new Label();
+            Btn_Reset = new Button();
             ((System.ComponentModel.ISupportInitialize)Frame).BeginInit();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
-            panel3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dvgInspectionResult).BeginInit();
             panel4.SuspendLayout();
             panel5.SuspendLayout();
             panel6.SuspendLayout();
             panel7.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)LastInspectionBox).BeginInit();
+            panel3.SuspendLayout();
             SuspendLayout();
             // 
             // Frame
@@ -109,17 +104,6 @@
             Frame.SizeMode = PictureBoxSizeMode.Zoom;
             Frame.TabIndex = 0;
             Frame.TabStop = false;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.ForeColor = Color.White;
-            label1.Location = new Point(749, 9);
-            label1.Name = "label1";
-            label1.Size = new Size(82, 15);
-            label1.TabIndex = 1;
-            label1.Text = "Camera Visual";
             // 
             // panel1
             // 
@@ -138,7 +122,7 @@
             InspectionDetailLbl.AutoSize = true;
             InspectionDetailLbl.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             InspectionDetailLbl.ForeColor = Color.Lime;
-            InspectionDetailLbl.Location = new Point(119, 95);
+            InspectionDetailLbl.Location = new Point(10, 94);
             InspectionDetailLbl.Name = "InspectionDetailLbl";
             InspectionDetailLbl.Size = new Size(33, 20);
             InspectionDetailLbl.TabIndex = 2;
@@ -149,7 +133,7 @@
             InspectionVerdictLbl.AutoSize = true;
             InspectionVerdictLbl.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             InspectionVerdictLbl.ForeColor = Color.Lime;
-            InspectionVerdictLbl.Location = new Point(30, 52);
+            InspectionVerdictLbl.Location = new Point(24, 45);
             InspectionVerdictLbl.Name = "InspectionVerdictLbl";
             InspectionVerdictLbl.Size = new Size(217, 30);
             InspectionVerdictLbl.TabIndex = 1;
@@ -169,23 +153,47 @@
             // panel2
             // 
             panel2.BackColor = Color.FromArgb(34, 57, 111);
+            panel2.Controls.Add(label2);
+            panel2.Controls.Add(label5);
             panel2.Controls.Add(label11);
             panel2.Controls.Add(label10);
-            panel2.Controls.Add(label9);
+            panel2.Controls.Add(Lbl_CycleTime);
             panel2.Controls.Add(label8);
-            panel2.Controls.Add(label7);
+            panel2.Controls.Add(Lbl_DefectName);
             panel2.Controls.Add(label6);
             panel2.Location = new Point(875, 248);
             panel2.Name = "panel2";
-            panel2.Size = new Size(271, 164);
+            panel2.Size = new Size(271, 324);
             panel2.TabIndex = 3;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label2.ForeColor = Color.Lime;
+            label2.Location = new Point(6, 150);
+            label2.Name = "label2";
+            label2.Size = new Size(27, 20);
+            label2.TabIndex = 7;
+            label2.Text = "---";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
+            label5.ForeColor = Color.White;
+            label5.Location = new Point(6, 124);
+            label5.Name = "label5";
+            label5.Size = new Size(139, 17);
+            label5.TabIndex = 6;
+            label5.Text = "Inspection Cycle Time";
             // 
             // label11
             // 
             label11.AutoSize = true;
             label11.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
             label11.ForeColor = Color.White;
-            label11.Location = new Point(55, 134);
+            label11.Location = new Point(54, 198);
             label11.Name = "label11";
             label11.Size = new Size(23, 17);
             label11.TabIndex = 5;
@@ -196,22 +204,22 @@
             label10.AutoSize = true;
             label10.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
             label10.ForeColor = Color.White;
-            label10.Location = new Point(6, 134);
+            label10.Location = new Point(5, 198);
             label10.Name = "label10";
             label10.Size = new Size(53, 17);
             label10.TabIndex = 4;
             label10.Text = "Target: ";
             // 
-            // label9
+            // Lbl_CycleTime
             // 
-            label9.AutoSize = true;
-            label9.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label9.ForeColor = Color.Lime;
-            label9.Location = new Point(6, 92);
-            label9.Name = "label9";
-            label9.Size = new Size(27, 20);
-            label9.TabIndex = 3;
-            label9.Text = "---";
+            Lbl_CycleTime.AutoSize = true;
+            Lbl_CycleTime.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            Lbl_CycleTime.ForeColor = Color.Lime;
+            Lbl_CycleTime.Location = new Point(6, 92);
+            Lbl_CycleTime.Name = "Lbl_CycleTime";
+            Lbl_CycleTime.Size = new Size(27, 20);
+            Lbl_CycleTime.TabIndex = 3;
+            Lbl_CycleTime.Text = "---";
             // 
             // label8
             // 
@@ -220,20 +228,20 @@
             label8.ForeColor = Color.White;
             label8.Location = new Point(8, 69);
             label8.Name = "label8";
-            label8.Size = new Size(72, 17);
+            label8.Size = new Size(127, 17);
             label8.TabIndex = 2;
-            label8.Text = "Cycle Time";
+            label8.Text = "Machine Cycle Time";
             // 
-            // label7
+            // Lbl_DefectName
             // 
-            label7.AutoSize = true;
-            label7.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label7.ForeColor = Color.White;
-            label7.Location = new Point(4, 25);
-            label7.Name = "label7";
-            label7.Size = new Size(36, 25);
-            label7.TabIndex = 1;
-            label7.Text = "---";
+            Lbl_DefectName.AutoSize = true;
+            Lbl_DefectName.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            Lbl_DefectName.ForeColor = Color.White;
+            Lbl_DefectName.Location = new Point(4, 25);
+            Lbl_DefectName.Name = "Lbl_DefectName";
+            Lbl_DefectName.Size = new Size(36, 25);
+            Lbl_DefectName.TabIndex = 1;
+            Lbl_DefectName.Text = "---";
             // 
             // label6
             // 
@@ -246,41 +254,9 @@
             label6.TabIndex = 0;
             label6.Text = "Defect Detected";
             // 
-            // panel3
-            // 
-            panel3.BackColor = Color.FromArgb(34, 57, 111);
-            panel3.Controls.Add(label13);
-            panel3.Controls.Add(label12);
-            panel3.Location = new Point(875, 420);
-            panel3.Name = "panel3";
-            panel3.Size = new Size(271, 57);
-            panel3.TabIndex = 4;
-            // 
-            // label13
-            // 
-            label13.AutoSize = true;
-            label13.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
-            label13.ForeColor = Color.White;
-            label13.Location = new Point(9, 28);
-            label13.Name = "label13";
-            label13.Size = new Size(57, 17);
-            label13.TabIndex = 5;
-            label13.Text = "OpenCV";
-            // 
-            // label12
-            // 
-            label12.AutoSize = true;
-            label12.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
-            label12.ForeColor = Color.White;
-            label12.Location = new Point(9, 7);
-            label12.Name = "label12";
-            label12.Size = new Size(116, 17);
-            label12.TabIndex = 3;
-            label12.Text = "Inspection engine";
-            // 
             // ConnectBtn
             // 
-            ConnectBtn.BackColor = Color.Blue;
+            ConnectBtn.BackColor = Color.FromArgb(0, 192, 0);
             ConnectBtn.FlatAppearance.BorderSize = 0;
             ConnectBtn.FlatStyle = FlatStyle.Flat;
             ConnectBtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
@@ -293,21 +269,6 @@
             ConnectBtn.UseVisualStyleBackColor = false;
             ConnectBtn.Click += ConnectBtn_Click;
             // 
-            // ManualCaptureBtn
-            // 
-            ManualCaptureBtn.BackColor = Color.Gray;
-            ManualCaptureBtn.FlatAppearance.BorderSize = 0;
-            ManualCaptureBtn.FlatStyle = FlatStyle.Flat;
-            ManualCaptureBtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            ManualCaptureBtn.ForeColor = Color.White;
-            ManualCaptureBtn.Location = new Point(489, 709);
-            ManualCaptureBtn.Name = "ManualCaptureBtn";
-            ManualCaptureBtn.Size = new Size(113, 35);
-            ManualCaptureBtn.TabIndex = 6;
-            ManualCaptureBtn.Text = "Capture";
-            ManualCaptureBtn.UseVisualStyleBackColor = false;
-            ManualCaptureBtn.Click += ManualCaptureBtn_Click_1;
-            // 
             // DisconnectBtn
             // 
             DisconnectBtn.BackColor = Color.Red;
@@ -315,7 +276,7 @@
             DisconnectBtn.FlatStyle = FlatStyle.Flat;
             DisconnectBtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             DisconnectBtn.ForeColor = Color.White;
-            DisconnectBtn.Location = new Point(132, 709);
+            DisconnectBtn.Location = new Point(131, 708);
             DisconnectBtn.Name = "DisconnectBtn";
             DisconnectBtn.Size = new Size(113, 35);
             DisconnectBtn.TabIndex = 7;
@@ -333,65 +294,36 @@
             CameraStatusLbl.TabIndex = 8;
             CameraStatusLbl.Text = "●  CONNECTED";
             // 
-            // StartBtn
+            // dvgInspectionResult
             // 
-            StartBtn.BackColor = Color.FromArgb(0, 192, 0);
-            StartBtn.FlatAppearance.BorderSize = 0;
-            StartBtn.FlatStyle = FlatStyle.Flat;
-            StartBtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            StartBtn.ForeColor = Color.White;
-            StartBtn.Location = new Point(251, 708);
-            StartBtn.Name = "StartBtn";
-            StartBtn.Size = new Size(113, 35);
-            StartBtn.TabIndex = 10;
-            StartBtn.Text = "Start";
-            StartBtn.UseVisualStyleBackColor = false;
-            StartBtn.Click += StartBtn_Click;
-            // 
-            // StopBtn
-            // 
-            StopBtn.BackColor = Color.Red;
-            StopBtn.FlatAppearance.BorderSize = 0;
-            StopBtn.FlatStyle = FlatStyle.Flat;
-            StopBtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            StopBtn.ForeColor = Color.White;
-            StopBtn.Location = new Point(370, 709);
-            StopBtn.Name = "StopBtn";
-            StopBtn.Size = new Size(113, 35);
-            StopBtn.TabIndex = 11;
-            StopBtn.Text = "Stop";
-            StopBtn.UseVisualStyleBackColor = false;
-            StopBtn.Click += StopBtn_Click;
-            // 
-            // dataGridView1
-            // 
-            dataGridView1.BackgroundColor = Color.FromArgb(34, 57, 111);
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(12, 599);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(1134, 102);
-            dataGridView1.TabIndex = 12;
+            dvgInspectionResult.BackgroundColor = Color.FromArgb(34, 57, 111);
+            dvgInspectionResult.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dvgInspectionResult.Location = new Point(12, 599);
+            dvgInspectionResult.Name = "dvgInspectionResult";
+            dvgInspectionResult.RowHeadersWidth = 51;
+            dvgInspectionResult.Size = new Size(1134, 102);
+            dvgInspectionResult.TabIndex = 12;
             // 
             // panel4
             // 
             panel4.BackColor = Color.FromArgb(34, 57, 111);
-            panel4.Controls.Add(label19);
+            panel4.Controls.Add(Lbl_TotalInspected);
             panel4.Controls.Add(label15);
             panel4.Location = new Point(12, 483);
             panel4.Name = "panel4";
-            panel4.Size = new Size(269, 89);
+            panel4.Size = new Size(154, 89);
             panel4.TabIndex = 13;
             // 
-            // label19
+            // Lbl_TotalInspected
             // 
-            label19.AutoSize = true;
-            label19.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label19.ForeColor = Color.White;
-            label19.Location = new Point(7, 52);
-            label19.Name = "label19";
-            label19.Size = new Size(36, 25);
-            label19.TabIndex = 2;
-            label19.Text = "---";
+            Lbl_TotalInspected.AutoSize = true;
+            Lbl_TotalInspected.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            Lbl_TotalInspected.ForeColor = Color.White;
+            Lbl_TotalInspected.Location = new Point(7, 52);
+            Lbl_TotalInspected.Name = "Lbl_TotalInspected";
+            Lbl_TotalInspected.Size = new Size(36, 25);
+            Lbl_TotalInspected.TabIndex = 2;
+            Lbl_TotalInspected.Text = "---";
             // 
             // label15
             // 
@@ -407,23 +339,23 @@
             // panel5
             // 
             panel5.BackColor = Color.FromArgb(34, 57, 111);
-            panel5.Controls.Add(label20);
+            panel5.Controls.Add(Lbl_Good);
             panel5.Controls.Add(label16);
-            panel5.Location = new Point(289, 483);
+            panel5.Location = new Point(172, 483);
             panel5.Name = "panel5";
-            panel5.Size = new Size(289, 89);
+            panel5.Size = new Size(154, 89);
             panel5.TabIndex = 14;
             // 
-            // label20
+            // Lbl_Good
             // 
-            label20.AutoSize = true;
-            label20.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label20.ForeColor = Color.Lime;
-            label20.Location = new Point(6, 52);
-            label20.Name = "label20";
-            label20.Size = new Size(36, 25);
-            label20.TabIndex = 3;
-            label20.Text = "---";
+            Lbl_Good.AutoSize = true;
+            Lbl_Good.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            Lbl_Good.ForeColor = Color.Lime;
+            Lbl_Good.Location = new Point(6, 52);
+            Lbl_Good.Name = "Lbl_Good";
+            Lbl_Good.Size = new Size(36, 25);
+            Lbl_Good.TabIndex = 3;
+            Lbl_Good.Text = "---";
             // 
             // label16
             // 
@@ -439,23 +371,23 @@
             // panel6
             // 
             panel6.BackColor = Color.FromArgb(34, 57, 111);
-            panel6.Controls.Add(label21);
+            panel6.Controls.Add(Lbl_NG);
             panel6.Controls.Add(label17);
-            panel6.Location = new Point(584, 483);
+            panel6.Location = new Point(333, 483);
             panel6.Name = "panel6";
-            panel6.Size = new Size(285, 89);
+            panel6.Size = new Size(179, 89);
             panel6.TabIndex = 15;
             // 
-            // label21
+            // Lbl_NG
             // 
-            label21.AutoSize = true;
-            label21.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label21.ForeColor = Color.IndianRed;
-            label21.Location = new Point(6, 52);
-            label21.Name = "label21";
-            label21.Size = new Size(36, 25);
-            label21.TabIndex = 3;
-            label21.Text = "---";
+            Lbl_NG.AutoSize = true;
+            Lbl_NG.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            Lbl_NG.ForeColor = Color.IndianRed;
+            Lbl_NG.Location = new Point(6, 52);
+            Lbl_NG.Name = "Lbl_NG";
+            Lbl_NG.Size = new Size(36, 25);
+            Lbl_NG.TabIndex = 3;
+            Lbl_NG.Text = "---";
             // 
             // label17
             // 
@@ -471,23 +403,23 @@
             // panel7
             // 
             panel7.BackColor = Color.FromArgb(34, 57, 111);
-            panel7.Controls.Add(label22);
+            panel7.Controls.Add(Lbl_Yield);
             panel7.Controls.Add(label18);
-            panel7.Location = new Point(875, 483);
+            panel7.Location = new Point(518, 483);
             panel7.Name = "panel7";
-            panel7.Size = new Size(271, 89);
+            panel7.Size = new Size(172, 89);
             panel7.TabIndex = 16;
             // 
-            // label22
+            // Lbl_Yield
             // 
-            label22.AutoSize = true;
-            label22.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label22.ForeColor = Color.DeepSkyBlue;
-            label22.Location = new Point(9, 52);
-            label22.Name = "label22";
-            label22.Size = new Size(36, 25);
-            label22.TabIndex = 4;
-            label22.Text = "---";
+            Lbl_Yield.AutoSize = true;
+            Lbl_Yield.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            Lbl_Yield.ForeColor = Color.DeepSkyBlue;
+            Lbl_Yield.Location = new Point(9, 52);
+            Lbl_Yield.Name = "Lbl_Yield";
+            Lbl_Yield.Size = new Size(36, 25);
+            Lbl_Yield.TabIndex = 4;
+            Lbl_Yield.Text = "---";
             // 
             // label18
             // 
@@ -511,17 +443,6 @@
             label14.TabIndex = 17;
             label14.Text = "Recent Inspection Result";
             // 
-            // label23
-            // 
-            label23.AutoSize = true;
-            label23.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
-            label23.ForeColor = Color.White;
-            label23.Location = new Point(405, 123);
-            label23.Name = "label23";
-            label23.Size = new Size(75, 17);
-            label23.TabIndex = 18;
-            label23.Text = "1920 x 1080";
-            // 
             // PartNumbercmb
             // 
             PartNumbercmb.BackColor = Color.FromArgb(34, 57, 111);
@@ -529,44 +450,21 @@
             PartNumbercmb.FlatStyle = FlatStyle.Flat;
             PartNumbercmb.ForeColor = Color.White;
             PartNumbercmb.FormattingEnabled = true;
-            PartNumbercmb.Location = new Point(140, 85);
+            PartNumbercmb.Location = new Point(12, 85);
             PartNumbercmb.Name = "PartNumbercmb";
             PartNumbercmb.Size = new Size(347, 23);
             PartNumbercmb.TabIndex = 19;
-            // 
-            // comboBox2
-            // 
-            comboBox2.BackColor = Color.FromArgb(34, 57, 111);
-            comboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboBox2.FlatStyle = FlatStyle.Flat;
-            comboBox2.ForeColor = Color.White;
-            comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(493, 85);
-            comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(376, 23);
-            comboBox2.TabIndex = 20;
             // 
             // label24
             // 
             label24.AutoSize = true;
             label24.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
             label24.ForeColor = Color.White;
-            label24.Location = new Point(140, 65);
+            label24.Location = new Point(12, 65);
             label24.Name = "label24";
-            label24.Size = new Size(141, 17);
+            label24.Size = new Size(126, 17);
             label24.TabIndex = 21;
-            label24.Text = "Selected Part Number";
-            // 
-            // label25
-            // 
-            label25.AutoSize = true;
-            label25.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
-            label25.ForeColor = Color.White;
-            label25.Location = new Point(491, 65);
-            label25.Name = "label25";
-            label25.Size = new Size(110, 17);
-            label25.TabIndex = 22;
-            label25.Text = "Inspection Mode";
+            label24.Text = "Select Part Number";
             // 
             // button6
             // 
@@ -598,20 +496,20 @@
             button7.Text = "Products";
             button7.UseVisualStyleBackColor = false;
             // 
-            // button8
+            // BtnRecipeSetup
             // 
-            button8.AutoSize = true;
-            button8.BackColor = Color.FromArgb(34, 57, 111);
-            button8.FlatAppearance.BorderSize = 0;
-            button8.FlatStyle = FlatStyle.Popup;
-            button8.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
-            button8.ForeColor = Color.White;
-            button8.Location = new Point(199, 23);
-            button8.Name = "button8";
-            button8.Size = new Size(84, 25);
-            button8.TabIndex = 25;
-            button8.Text = "Recipes";
-            button8.UseVisualStyleBackColor = false;
+            BtnRecipeSetup.AutoSize = true;
+            BtnRecipeSetup.BackColor = Color.FromArgb(34, 57, 111);
+            BtnRecipeSetup.FlatAppearance.BorderSize = 0;
+            BtnRecipeSetup.FlatStyle = FlatStyle.Popup;
+            BtnRecipeSetup.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
+            BtnRecipeSetup.ForeColor = Color.White;
+            BtnRecipeSetup.Location = new Point(199, 23);
+            BtnRecipeSetup.Name = "BtnRecipeSetup";
+            BtnRecipeSetup.Size = new Size(91, 25);
+            BtnRecipeSetup.TabIndex = 25;
+            BtnRecipeSetup.Text = "Recipes Setup";
+            BtnRecipeSetup.UseVisualStyleBackColor = false;
             // 
             // button9
             // 
@@ -621,7 +519,7 @@
             button9.FlatStyle = FlatStyle.Popup;
             button9.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
             button9.ForeColor = Color.White;
-            button9.Location = new Point(289, 23);
+            button9.Location = new Point(296, 23);
             button9.Name = "button9";
             button9.Size = new Size(84, 25);
             button9.TabIndex = 26;
@@ -636,71 +534,33 @@
             button10.FlatStyle = FlatStyle.Popup;
             button10.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
             button10.ForeColor = Color.White;
-            button10.Location = new Point(379, 23);
+            button10.Location = new Point(386, 23);
             button10.Name = "button10";
             button10.Size = new Size(84, 25);
             button10.TabIndex = 27;
             button10.Text = "Analytics";
             button10.UseVisualStyleBackColor = false;
             // 
-            // button11
+            // BtnTrainModel
             // 
-            button11.AutoSize = true;
-            button11.BackColor = Color.FromArgb(34, 57, 111);
-            button11.FlatAppearance.BorderSize = 0;
-            button11.FlatStyle = FlatStyle.Popup;
-            button11.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
-            button11.ForeColor = Color.White;
-            button11.Location = new Point(468, 23);
-            button11.Name = "button11";
-            button11.Size = new Size(84, 25);
-            button11.TabIndex = 28;
-            button11.Text = "Settings";
-            button11.UseVisualStyleBackColor = false;
-            // 
-            // CameraPortCmb
-            // 
-            CameraPortCmb.BackColor = Color.FromArgb(34, 57, 111);
-            CameraPortCmb.DropDownStyle = ComboBoxStyle.DropDownList;
-            CameraPortCmb.FlatStyle = FlatStyle.Flat;
-            CameraPortCmb.ForeColor = Color.White;
-            CameraPortCmb.FormattingEnabled = true;
-            CameraPortCmb.Items.AddRange(new object[] { "0", "1", "2" });
-            CameraPortCmb.Location = new Point(12, 85);
-            CameraPortCmb.Name = "CameraPortCmb";
-            CameraPortCmb.Size = new Size(122, 23);
-            CameraPortCmb.TabIndex = 31;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
-            label2.ForeColor = Color.White;
-            label2.Location = new Point(10, 65);
-            label2.Name = "label2";
-            label2.Size = new Size(84, 17);
-            label2.TabIndex = 32;
-            label2.Text = "Camera Port";
+            BtnTrainModel.AutoSize = true;
+            BtnTrainModel.BackColor = Color.FromArgb(34, 57, 111);
+            BtnTrainModel.FlatAppearance.BorderSize = 0;
+            BtnTrainModel.FlatStyle = FlatStyle.Popup;
+            BtnTrainModel.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
+            BtnTrainModel.ForeColor = Color.White;
+            BtnTrainModel.Location = new Point(475, 23);
+            BtnTrainModel.Name = "BtnTrainModel";
+            BtnTrainModel.Size = new Size(84, 25);
+            BtnTrainModel.TabIndex = 28;
+            BtnTrainModel.Text = "Train Model";
+            BtnTrainModel.UseVisualStyleBackColor = false;
+            BtnTrainModel.Click += BtnTrainModel_Click;
             // 
             // PreviewTimer
             // 
             PreviewTimer.Interval = 33;
             PreviewTimer.Tick += PreviewTimer_Tick;
-            // 
-            // NewSampleBtn
-            // 
-            NewSampleBtn.BackColor = Color.Gray;
-            NewSampleBtn.FlatAppearance.BorderSize = 0;
-            NewSampleBtn.FlatStyle = FlatStyle.Flat;
-            NewSampleBtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            NewSampleBtn.ForeColor = Color.White;
-            NewSampleBtn.Location = new Point(727, 709);
-            NewSampleBtn.Name = "NewSampleBtn";
-            NewSampleBtn.Size = new Size(113, 35);
-            NewSampleBtn.TabIndex = 33;
-            NewSampleBtn.Text = "New Sample";
-            NewSampleBtn.UseVisualStyleBackColor = false;
-            NewSampleBtn.Click += NewSampleBtn_Click;
             // 
             // lblCurrentView
             // 
@@ -743,19 +603,96 @@
             LastInspectionBox.TabIndex = 37;
             LastInspectionBox.TabStop = false;
             // 
+            // InspectBtn
+            // 
+            InspectBtn.BackColor = Color.FromArgb(0, 192, 192);
+            InspectBtn.FlatAppearance.BorderSize = 0;
+            InspectBtn.FlatStyle = FlatStyle.Flat;
+            InspectBtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            InspectBtn.ForeColor = Color.White;
+            InspectBtn.Location = new Point(277, 707);
+            InspectBtn.Name = "InspectBtn";
+            InspectBtn.Size = new Size(82, 35);
+            InspectBtn.TabIndex = 38;
+            InspectBtn.Text = "Inspect";
+            InspectBtn.UseVisualStyleBackColor = false;
+            // 
             // button1
             // 
-            button1.BackColor = Color.Gray;
+            button1.AutoSize = true;
+            button1.BackColor = Color.FromArgb(34, 57, 111);
             button1.FlatAppearance.BorderSize = 0;
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            button1.FlatStyle = FlatStyle.Popup;
+            button1.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
             button1.ForeColor = Color.White;
-            button1.Location = new Point(608, 709);
+            button1.Location = new Point(696, 23);
             button1.Name = "button1";
-            button1.Size = new Size(113, 35);
-            button1.TabIndex = 38;
-            button1.Text = "Inspect";
+            button1.Size = new Size(84, 25);
+            button1.TabIndex = 40;
+            button1.Text = "Settings";
             button1.UseVisualStyleBackColor = false;
+            // 
+            // DatasetCaptureBtn
+            // 
+            DatasetCaptureBtn.BackColor = Color.FromArgb(34, 57, 111);
+            DatasetCaptureBtn.FlatAppearance.BorderSize = 0;
+            DatasetCaptureBtn.FlatStyle = FlatStyle.Popup;
+            DatasetCaptureBtn.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
+            DatasetCaptureBtn.ForeColor = Color.White;
+            DatasetCaptureBtn.Location = new Point(565, 23);
+            DatasetCaptureBtn.Name = "DatasetCaptureBtn";
+            DatasetCaptureBtn.Size = new Size(125, 25);
+            DatasetCaptureBtn.TabIndex = 41;
+            DatasetCaptureBtn.Text = "Dataset Capture";
+            DatasetCaptureBtn.UseVisualStyleBackColor = false;
+            DatasetCaptureBtn.Click += DatasetCaptureBtn_Click;
+            // 
+            // panel3
+            // 
+            panel3.BackColor = Color.FromArgb(34, 57, 111);
+            panel3.Controls.Add(label1);
+            panel3.Controls.Add(label4);
+            panel3.Location = new Point(696, 483);
+            panel3.Name = "panel3";
+            panel3.Size = new Size(172, 89);
+            panel3.TabIndex = 42;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.ForeColor = Color.DeepSkyBlue;
+            label1.Location = new Point(9, 52);
+            label1.Name = "label1";
+            label1.Size = new Size(36, 25);
+            label1.TabIndex = 4;
+            label1.Text = "---";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label4.ForeColor = Color.White;
+            label4.Location = new Point(7, 6);
+            label4.Name = "label4";
+            label4.Size = new Size(93, 17);
+            label4.TabIndex = 3;
+            label4.Text = "Detection Rate";
+            // 
+            // Btn_Reset
+            // 
+            Btn_Reset.BackColor = Color.FromArgb(0, 192, 192);
+            Btn_Reset.FlatAppearance.BorderSize = 0;
+            Btn_Reset.FlatStyle = FlatStyle.Flat;
+            Btn_Reset.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            Btn_Reset.ForeColor = Color.White;
+            Btn_Reset.Location = new Point(365, 707);
+            Btn_Reset.Name = "Btn_Reset";
+            Btn_Reset.Size = new Size(82, 35);
+            Btn_Reset.TabIndex = 43;
+            Btn_Reset.Text = "Reset";
+            Btn_Reset.UseVisualStyleBackColor = false;
+            Btn_Reset.Click += Btn_Reset_Click;
             // 
             // MainForm
             // 
@@ -764,41 +701,34 @@
             AutoSize = true;
             BackColor = Color.FromArgb(13, 28, 66);
             ClientSize = new Size(1158, 758);
+            Controls.Add(Btn_Reset);
+            Controls.Add(panel3);
+            Controls.Add(DatasetCaptureBtn);
             Controls.Add(button1);
+            Controls.Add(InspectBtn);
             Controls.Add(LastInspectionBox);
             Controls.Add(lblSampleStatus);
             Controls.Add(lblPhysicalPartId);
             Controls.Add(lblCurrentView);
-            Controls.Add(NewSampleBtn);
-            Controls.Add(label2);
-            Controls.Add(CameraPortCmb);
-            Controls.Add(button11);
+            Controls.Add(BtnTrainModel);
             Controls.Add(button10);
             Controls.Add(button9);
-            Controls.Add(button8);
+            Controls.Add(BtnRecipeSetup);
             Controls.Add(button7);
             Controls.Add(button6);
-            Controls.Add(label25);
             Controls.Add(label24);
-            Controls.Add(comboBox2);
             Controls.Add(PartNumbercmb);
-            Controls.Add(label23);
             Controls.Add(label14);
             Controls.Add(panel7);
             Controls.Add(panel6);
             Controls.Add(panel5);
             Controls.Add(panel4);
-            Controls.Add(dataGridView1);
-            Controls.Add(StopBtn);
-            Controls.Add(StartBtn);
+            Controls.Add(dvgInspectionResult);
             Controls.Add(CameraStatusLbl);
             Controls.Add(DisconnectBtn);
-            Controls.Add(ManualCaptureBtn);
             Controls.Add(ConnectBtn);
-            Controls.Add(panel3);
             Controls.Add(panel2);
             Controls.Add(panel1);
-            Controls.Add(label1);
             Controls.Add(Frame);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -811,9 +741,7 @@
             panel1.PerformLayout();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
-            panel3.ResumeLayout(false);
-            panel3.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dvgInspectionResult).EndInit();
             panel4.ResumeLayout(false);
             panel4.PerformLayout();
             panel5.ResumeLayout(false);
@@ -823,6 +751,8 @@
             panel7.ResumeLayout(false);
             panel7.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)LastInspectionBox).EndInit();
+            panel3.ResumeLayout(false);
+            panel3.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -835,27 +765,20 @@
         #endregion
 
         private PictureBox Frame;
-        private Label label1;
         private Panel panel1;
         private Panel panel2;
-        private Panel panel3;
         private Button ConnectBtn;
-        private Button ManualCaptureBtn;
         private Button DisconnectBtn;
         private Label CameraStatusLbl;
         private Label label3;
         private Label InspectionVerdictLbl;
-        private Label label7;
+        private Label Lbl_DefectName;
         private Label label6;
         private Label label11;
         private Label label10;
-        private Label label9;
+        private Label Lbl_CycleTime;
         private Label label8;
-        private Label label13;
-        private Label label12;
-        private Button StartBtn;
-        private Button StopBtn;
-        private DataGridView dataGridView1;
+        private DataGridView dvgInspectionResult;
         private Panel panel4;
         private Panel panel5;
         private Panel panel6;
@@ -864,31 +787,33 @@
         private Label label15;
         private Label label16;
         private Label label17;
-        private Label label19;
-        private Label label20;
-        private Label label21;
-        private Label label22;
+        private Label Lbl_TotalInspected;
+        private Label Lbl_Good;
+        private Label Lbl_NG;
+        private Label Lbl_Yield;
         private Label label18;
-        private Label label23;
         private ComboBox PartNumbercmb;
-        private ComboBox comboBox2;
         private Label label24;
-        private Label label25;
         private Button button6;
         private Button button7;
-        private Button button8;
+        private Button BtnRecipeSetup;
         private Button button9;
         private Button button10;
-        private Button button11;
-        private ComboBox CameraPortCmb;
-        private Label label2;
+        private Button BtnTrainModel;
         private System.Windows.Forms.Timer PreviewTimer;
-        private Button NewSampleBtn;
         private Label lblCurrentView;
         private Label lblPhysicalPartId;
         private Label lblSampleStatus;
         private PictureBox LastInspectionBox;
-        private Button button1;
+        private Button InspectBtn;
         private Label InspectionDetailLbl;
+        private Button button1;
+        private Button DatasetCaptureBtn;
+        private Panel panel3;
+        private Label label1;
+        private Label label4;
+        private Button Btn_Reset;
+        private Label label2;
+        private Label label5;
     }
 }

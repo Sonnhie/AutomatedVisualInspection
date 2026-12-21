@@ -21,8 +21,16 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Forms\" />
     <Folder Include="UserControls\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="../AIModels/part001-tab-classifier.onnx"
+             Condition="Exists('$(MSBuildProjectDirectory)/../AIModels/part001-tab-classifier.onnx')">
+      <Link>AIModels/part001-tab-classifier.onnx</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
   </ItemGroup>
 
   <ItemGroup>
@@ -34,6 +42,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- MainForm.resx contains the form resources. Exclude the empty partial-class resources. -->
+    <EmbeddedResource Remove="MainForm.Part001.resx;MainForm.Recipes.resx" />
     <EmbeddedResource Update="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>

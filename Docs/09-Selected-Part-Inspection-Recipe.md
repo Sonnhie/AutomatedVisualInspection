@@ -12,7 +12,7 @@ The code adds registered part numbers to the dropdown at startup. It starts with
 
 ## 2. Replace the earlier form hookup
 
-Copy the contents of [MainForm.PartRecipes.cs](Examples/MainForm.PartRecipes.cs) into the existing `AutomatedVisualInspection.WinForms/MainForm.Part001.cs` file, replacing its previous contents. This gives the form one Click handler and one set of form-close handlers. The existing [Part001Inspector.cs](../AutomatedVisualInspection.Vision/Detectors/Part001Inspector.cs) still carries Part001's crop, classifier, and NG box alignment.
+Copy the contents of [MainForm.PartRecipes.cs](Examples/MainForm.PartRecipes.cs) into the existing `AutomatedVisualInspection.WinForms/MainForm.Part001.cs` file, replacing its previous contents. This gives the form one Click handler and one set of form-close handlers. The [historical Part001Inspector example](Examples/Part001Inspector.cs) shows how the original wiring set Part001's crop, classifier, and NG box alignment. The current app uses [PartsInspector](../AutomatedVisualInspection.Vision/Detectors/PartsInspector.cs) with a recipe for the selected part.
 
 In [MainForm.cs](../AutomatedVisualInspection.WinForms/MainForm.cs), replace `InitializePart001Inspection();` with this call immediately after `InitializeComponent();`.
 
@@ -28,7 +28,8 @@ Your Vision project already references ONNX Runtime. Add the model copy rule to 
 
 ```xml
 <ItemGroup>
-  <Content Include="../AIModels/part001-tab-classifier.onnx">
+  <Content Include="../AIModels/part001-tab-classifier.onnx"
+           Condition="Exists('$(MSBuildProjectDirectory)/../AIModels/part001-tab-classifier.onnx')">
     <Link>AIModels/part001-tab-classifier.onnx</Link>
     <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
@@ -36,7 +37,7 @@ Your Vision project already references ONNX Runtime. Add the model copy rule to 
 </ItemGroup>
 ```
 
-Build the solution and check the `AIModels` subfolder beside the built WinForms executable. The [Part001 model](../AIModels/part001-tab-classifier.onnx) expects the calibrated upright tab-side view from the [Inspect button guide](08-Part001-Inspect-Button-Wiring.md).
+Place the approved model at `AIModels/part001-tab-classifier.onnx` locally, then build and check the `AIModels` subfolder beside the WinForms executable. The model expects the calibrated upright tab-side view. [Inspect button guide](08-Part001-Inspect-Button-Wiring.md)
 
 ## 4. Follow one selection through the program
 

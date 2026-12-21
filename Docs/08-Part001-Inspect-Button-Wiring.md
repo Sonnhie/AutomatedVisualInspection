@@ -24,11 +24,12 @@ Run this command from the project root in PowerShell. It adds the CPU ONNX Runti
 dotnet add .\AutomatedVisualInspection.Vision\AutomatedVisualInspection.Vision.csproj package Microsoft.ML.OnnxRuntime --version 1.32.0
 ```
 
-In [AutomatedVisualInspection.WinForms.csproj](../AutomatedVisualInspection.WinForms/AutomatedVisualInspection.WinForms.csproj), add this group inside `<Project>`. The [ONNX model](../AIModels/part001-tab-classifier.onnx) is already at the source path.
+Place your approved model at `AIModels/part001-tab-classifier.onnx` locally. The following group in the WinForms project file copies the model when it is present. [WinForms project](../AutomatedVisualInspection.WinForms/AutomatedVisualInspection.WinForms.csproj)
 
 ```xml
 <ItemGroup>
-  <Content Include="../AIModels/part001-tab-classifier.onnx">
+  <Content Include="../AIModels/part001-tab-classifier.onnx"
+           Condition="Exists('$(MSBuildProjectDirectory)/../AIModels/part001-tab-classifier.onnx')">
     <Link>AIModels/part001-tab-classifier.onnx</Link>
     <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>

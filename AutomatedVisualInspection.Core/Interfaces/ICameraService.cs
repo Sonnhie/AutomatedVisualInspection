@@ -7,7 +7,7 @@ namespace AutomatedVisualInspection.Core.Interfaces
     public interface ICameraService : IDisposable
     {
         bool IsConnected { get; }
-        bool Connect(int cameraIndex = 0);
+        bool Connect();
         byte[]? CaptureFrame();
         void Disconnect();
     }

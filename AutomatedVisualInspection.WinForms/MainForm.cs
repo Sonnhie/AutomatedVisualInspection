@@ -1,28 +1,21 @@
 using AutomatedVisualInspection.Core.Interfaces;
 using AutomatedVisualInspection.Vision.Cameras;
 using AutomatedVisualInspection.Vision.Detectors;
+using AutomatedVisualInspection.Core.Entities;
 using OpenCvSharp;
 using OpenCvSharp.Extensions;
+using System.ComponentModel;
 
 namespace AutomatedVisualInspection.WinForms
 {
     public partial class MainForm : Form
     {
         private readonly ICameraService _cameraService = new CameraService();
+        private readonly PartPresenceTracker _presenceTracker = new();
         private bool _previewInFlight;
         private int _previewGeneration;
-        private string? _physicalPartId;
 
-        private string? _currentPartNumber;
-
-        private int _currentViewIndex = 0;
-
-        private readonly string[] _requiredViews =
-        {
-            "Top",
-            "Bottom"
-        };
-
+        private readonly BindingList<InspectionDataResult> _inspectionResults = new();
         private readonly string _datasetRoot = Path.Combine(
             Environment.GetFolderPath(
                 Environment.SpecialFolder.CommonApplicationData),
@@ -34,7 +27,7 @@ namespace AutomatedVisualInspection.WinForms
         public MainForm()
         {
             InitializeComponent();
-            InitializePart001Inspection();
+            InitializeRecipeInspection();
             CameraStatusLbl.Text = "●  Disconnected";
             CameraStatusLbl.ForeColor = Color.Red;
         }
@@ -44,131 +37,60 @@ namespace AutomatedVisualInspection.WinForms
             _cameraService = cameraService ?? throw new ArgumentNullException(nameof(cameraService));
         }
 
+        private void InitializeInspectionResultsGrid()
+        {
+            dvgInspectionResult.AutoGenerateColumns = false;
+            dvgInspectionResult.DataSource = _inspectionResults;
+        }
+
         private void ConnectBtn_Click(object sender, EventArgs e)
         {
-            if (!int.TryParse(CameraPortCmb.Text, out int cameraIndex))
-            {
-                CameraStatusLbl.Text = $"●  Invalid camera index {cameraIndex}";
-                return;
-            }
-
+            CameraStatusLbl.Text = $"●  Connecting...";
             bool resumePreview = PreviewTimer.Enabled;
             StopPreview();
             ReplaceFrameImage(null);
-            if (!_cameraService.Connect(cameraIndex))
+            
+            ConnectBtn.Enabled = false;
+            if (!_cameraService.Connect())
             {
-                CameraStatusLbl.Text = $"●  Camera could not open at index {cameraIndex}";
+                CameraStatusLbl.Text = $"●  Camera could not open";
                 CameraStatusLbl.ForeColor = Color.Red;
                 return;
             }
 
-            CameraStatusLbl.Text = $"●  Camera Connected at index {cameraIndex}";
+            CameraStatusLbl.Text = $"●  Camera Connected";
             CameraStatusLbl.ForeColor = Color.Lime;
+
             if (resumePreview)
                 StartPreview();
-        }
 
-        private void ManualCaptureBtn_Click_1(object sender, EventArgs e)
-        {
-            if (_physicalPartId == null ||
-                _currentPartNumber == null)
+            if (!_cameraService.IsConnected)
             {
-                MessageBox.Show("Please start a new sample.");
+                CameraStatusLbl.Text = "●  Connect the camera first";
+                CameraStatusLbl.ForeColor = Color.Red;
                 return;
             }
 
-            byte[]? frame = _cameraService.CaptureFrame();
-
-            if (frame == null || frame.Length == 0)
-            {
-                CameraStatusLbl.Text = $"●  Could not captue the frame";
-                return;
-            }
-
-            string viewName = _requiredViews[_currentViewIndex];
-
-            string sampleFolder = Path.Combine(
-                _datasetRoot,
-                _currentPartNumber,
-                _physicalPartId
-            );
-
-            string filePath = Path.Combine(
-                sampleFolder,
-                $"{viewName}.png"
-            );
-
-            try
-            {
-                Directory.CreateDirectory(sampleFolder);
-
-                File.WriteAllBytes(filePath, frame);
-
-                _currentViewIndex++;
-               
-                if (_currentViewIndex >= _requiredViews.Length)
-                {
-                    CompleteSample();
-                }
-                else
-                {
-                    UpdateCurrentView();
-
-                    lblSampleStatus.Text =
-                        $"Captured {viewName}. " +
-                        "Prepare the next view.";
-                }
-                if (!PreviewTimer.Enabled)
-                    ShowFrame(frame);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message);
-            }
+            if (!PreviewTimer.Enabled)
+                StartPreview();
+            ConnectBtn.Enabled = true;
         }
 
-        private void CompleteSample()
-        {
-            lblSampleStatus.Text = "Sample completed";
 
-            lblCurrentView.Text = "All views captured";
-            _physicalPartId = null;
-
-            _currentPartNumber = null;
-
-            _currentViewIndex = 0;
-
-            ManualCaptureBtn.Enabled = false;
-
-            NewSampleBtn.Enabled = true;
-        }
-
-        private Bitmap? ReadPreviewImage()
+        private (Bitmap? Image, Rect? Bounds) ReadPreviewImage()
         {
             byte[]? bytes = _cameraService.CaptureFrame();
             if (bytes is not { Length: > 0 })
-                return null;
+                return (null, null);
 
             using var preview = Cv2.ImDecode(bytes, ImreadModes.Color);
             if (preview.Empty())
-                return null;
+                return (null, null);
 
-            if (PartPresenceDetector.FindBounds(preview) is { } bounds)
-            {
-                int thickness = Math.Max(3, Math.Max(preview.Cols, preview.Rows) / 180);
-                Cv2.Rectangle(preview, bounds, new Scalar(0, 255, 0), thickness);
-            }
-
-            return BitmapConverter.ToBitmap(preview);
+            Rect? bounds = PartPresenceDetector.FindBounds(preview);
+            return (BitmapConverter.ToBitmap(preview), bounds);
         }
 
-        private void ShowFrame(byte[] pngBytes)
-        {
-            using var stream = new MemoryStream(pngBytes);
-            using var image = Image.FromStream(stream);
-
-            ReplaceFrameImage(new Bitmap(image));
-        }
 
         private void ReplaceFrameImage(Image? image)
         {
@@ -178,15 +100,6 @@ namespace AutomatedVisualInspection.WinForms
         }
 
 
-        private void StopBtn_Click(object sender, EventArgs e)
-        {
-            if (!PreviewTimer.Enabled)
-                return;
-
-            StopPreview();
-            CameraStatusLbl.Text = "●  Preview stopped";
-            CameraStatusLbl.ForeColor = Color.DarkOrange;
-        }
 
         private void DisconnectBtn_Click(object sender, EventArgs e)
         {
@@ -205,10 +118,11 @@ namespace AutomatedVisualInspection.WinForms
             int generation = _previewGeneration;
             _previewInFlight = true;
             Bitmap? image = null;
+            Rect? bounds = null;
             string? error = null;
             try
             {
-                image = await Task.Run(ReadPreviewImage);
+                (image, bounds) = await Task.Run(ReadPreviewImage);
             }
             catch (Exception ex)
             {
@@ -223,6 +137,16 @@ namespace AutomatedVisualInspection.WinForms
             {
                 image?.Dispose();
                 return;
+            }
+
+            if (image is null)
+                _presenceTracker.Reset();
+            else if (_presenceTracker.Update(new OpenCvSharp.Size(image.Width, image.Height), bounds) is { } stable)
+            {
+                int thickness = Math.Max(3, Math.Max(image.Width, image.Height) / 180);
+                using var graphics = Graphics.FromImage(image);
+                using var pen = new Pen(Color.Lime, thickness);
+                graphics.DrawRectangle(pen, stable.X, stable.Y, stable.Width - 1, stable.Height - 1);
             }
 
             ReplaceFrameImage(image);
@@ -244,19 +168,6 @@ namespace AutomatedVisualInspection.WinForms
             }
         }
 
-        private void StartBtn_Click(object sender, EventArgs e)
-        {
-            if (!_cameraService.IsConnected)
-            {
-                CameraStatusLbl.Text = "●  Connect the camera first";
-                CameraStatusLbl.ForeColor = Color.Red;
-                return;
-            }
-
-            if (!PreviewTimer.Enabled)
-                StartPreview();
-        }
-
         private void StartPreview()
         {
             CameraStatusLbl.Text = "●  Starting camera preview";
@@ -268,42 +179,60 @@ namespace AutomatedVisualInspection.WinForms
         {
             PreviewTimer.Stop();
             _previewGeneration++;
+            _presenceTracker.Reset();
         }
 
-        private void NewSampleBtn_Click(object sender, EventArgs e)
-        {
-            if (_physicalPartId != null)
-            {
-                MessageBox.Show(
-                    "Complete the current sample first.");
 
+        private void BtnTrainModel_Click(object sender, EventArgs e)
+        {
+            if (_inspectionBusy)
+                return;
+            using var form = new DatasetTrainingForm(PartNumbercmb.Items.OfType<string>(),
+                PartNumbercmb.SelectedItem as string, _datasetRoot, OpenTrainedModelRecipe);
+            form.ShowDialog(this);
+        }
+
+        private void DatasetCaptureBtn_Click(object sender, EventArgs e)
+        {
+            if (_inspectionBusy)
+                return;
+            if (PartNumbercmb.SelectedItem is not string part)
+            {
+                MessageBox.Show(this, "Select a part number first.", "Dataset Capture");
+                return;
+            }
+            if (!_cameraService.IsConnected)
+            {
+                MessageBox.Show(this, "Connect the phone camera first.", "Dataset Capture");
                 return;
             }
 
-            _currentPartNumber = "PART-001";
-
-            _physicalPartId = Guid.NewGuid().ToString("N");
-
-            _currentViewIndex = 0;
-
-            lblPhysicalPartId.Text = _physicalPartId;
-
-            lblSampleStatus.Text = "Sample in progress";
-
-            NewSampleBtn.Enabled = false;
-            ManualCaptureBtn.Enabled = true;
-
-            UpdateCurrentView();
+            bool resumePreview = PreviewTimer.Enabled;
+            StopPreview();
+            try
+            {
+                using var form = new Dataset(_cameraService, _recipes, part);
+                form.ShowDialog(this);
+            }
+            finally
+            {
+                if (resumePreview && _cameraService.IsConnected)
+                    StartPreview();
+            }
         }
 
-        private void UpdateCurrentView()
+        private void Btn_Reset_Click(object sender, EventArgs e)
         {
-            string viewName = _requiredViews[_currentViewIndex];
+            Lbl_CycleTime.Text = "0.00 s";
+            Lbl_Good.Text = "0";
+            Lbl_NG.Text = "0";
+            Lbl_TotalInspected.Text = "0";
+            Lbl_Yield.Text = "0.00 %";
 
-            lblCurrentView.Text =
-                $"{viewName} · " +
-                $"{_currentViewIndex + 1} of " +
-                $"{_requiredViews.Length}";
+            _CycleTimer.Reset();
+            _TotalGood = 0;
+            _TotalNg = 0;
+            _TotalInspections = 0;
         }
     }
 }

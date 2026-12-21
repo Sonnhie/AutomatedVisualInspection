@@ -54,7 +54,7 @@ Datasets/Part001-Tab-Classification/
     └── good/           2 images
 ```
 
-The [prepared classification dataset](../Datasets/Part001-Tab-Classification/) already has this structure. Add new samples to the correct split and class folder using unique filenames.
+The local `Datasets/Part001-Tab-Classification/` dataset uses this structure. Add new samples to the correct split and class folder using unique filenames.
 
 ### Train from the project root
 
@@ -87,7 +87,7 @@ Run [predict_yolo.py](../AITraining/predict_yolo.py) from the project root to pr
 ```
 
 1. Open a representative aligned NG crop and mark the green strip where the tab should be, the adjoining white upright, and the top of the shoulder.
-2. Save that rectangle as the inspection region in crop coordinates. For example, the [FullLock-01 crop](../Datasets/Part001-LeftCrop/images/train/Part001-LeftCrop-FullLock-01.png) has an exported box running approximately from `(146, 182)` to `(194, 288)` in the unpadded crop. Set your highlight using the aligned view you plan to inspect.
+2. Save that rectangle as the inspection region in crop coordinates. For example, the local `FullLock-01` crop has an exported box running approximately from `(146, 182)` to `(194, 288)` in the unpadded crop. Set your highlight using the aligned view you plan to inspect.
 3. Run the classifier on the padded crop. Once your inspection logic accepts the NG result, draw the highlight on a copy of the displayed photo. On an original frame, add the crop origin to both corners. The example maps to approximately `(646, 832)` and `(694, 938)`.
 4. If alignment fails or the score falls in your review band, show `REVIEW` and let the operator check the part. The highlight indicates the region to inspect. Its position comes from the recipe.
 
@@ -141,13 +141,13 @@ For a WinForms preview, keep the rectangle in original-frame coordinates and app
 
 ### Create the CVAT tasks
 
-1. Use the unpadded images in [Datasets/Part001-LeftCrop/images](../Datasets/Part001-LeftCrop/images/). Prepare new images with the same crop.
+1. Use the local unpadded images in `Datasets/Part001-LeftCrop/images/`. Prepare new images with the same crop.
 2. In CVAT, open **Tasks → + → Create new task**. Create a task named `Part001 - Left Edge - Train`. Add one rectangle label named `Full_Lock`. Upload the training crops, including the GOOD images.
 3. Create `Part001 - Left Edge - Val` with the same label and upload the validation crops. If you already have those tasks with corresponding crop files, continue annotating there. [CVAT task setup](https://docs.cvat.ai/docs/workspace/tasks-page/)
 
 ### Draw the NG rectangle
 
-![GOOD crop with a protruding tab and an NG crop with one orange box around the flush left edge and shoulder](Assets/Part001-CVAT-Box-Example.png)
+On the GOOD crop, the tab protrudes above the shoulder. On the FullLock NG crop, draw one rectangle around the flush left edge and the shoulder below it.
 
 1. Open the job. On a flush-edge NG image, choose **Rectangle → Full_Lock → Shape** with the two-point method.
 2. Place the first corner slightly to the left of the white upright, above the junction where the tab would protrude.
@@ -159,7 +159,7 @@ For a WinForms preview, keep the rectangle in original-frame coordinates and app
 
 1. In each task, use **Actions → Export task dataset → Ultralytics YOLO Detection**. Download and extract the ZIP. The local crop files can supply the images when you export annotations only. [CVAT dataset export](https://docs.cvat.ai/docs/dataset_management/export-datasets/)
 2. Copy each label `.txt` file beside the matching split in the structure below. Match the image and annotation by their exact filename stem. A separate CVAT validation task may export files under `labels/train`. Place those files in your local `labels/val` directory according to the original split. [CVAT YOLO export format](https://docs.cvat.ai/docs/manual/advanced/formats/format-yolo-ultralytics/)
-3. Check that every NG crop has one row starting with class ID `0`. GOOD crops can have an empty or absent label file. The existing [data.yaml](../Datasets/Part001-LeftCrop/data.yaml) sets class `0` to `Full_Lock`. Update its `path` if you move the dataset. [Ultralytics detection dataset format](https://docs.ultralytics.com/datasets/detect/)
+3. Check that every NG crop has one row starting with class ID `0`. GOOD crops can have an empty or absent label file. The local `Datasets/Part001-LeftCrop/data.yaml` sets class `0` to `Full_Lock`. Update its `path` if you move the dataset. [Ultralytics detection dataset format](https://docs.ultralytics.com/datasets/detect/)
 
 ```text
 Datasets/Part001-LeftCrop/
@@ -227,11 +227,12 @@ Install the CPU ONNX Runtime package in the Vision project. Load the model once 
 dotnet add ./AutomatedVisualInspection.Vision/AutomatedVisualInspection.Vision.csproj package Microsoft.ML.OnnxRuntime
 ```
 
-The [exported Part001 model](../AIModels/part001-tab-classifier.onnx) is ready for the connection. In the WinForms project file, include it in the build output so the app can load it with `Path.Combine(AppContext.BaseDirectory, "AIModels", "part001-tab-classifier.onnx")`.
+Place the approved PART-001 model at `AIModels/part001-tab-classifier.onnx` locally. The WinForms project copies it into the build output when present so the app can load it with `Path.Combine(AppContext.BaseDirectory, "AIModels", "part001-tab-classifier.onnx")`.
 
 ```xml
 <ItemGroup>
-  <Content Include="../AIModels/part001-tab-classifier.onnx">
+  <Content Include="../AIModels/part001-tab-classifier.onnx"
+           Condition="Exists('$(MSBuildProjectDirectory)/../AIModels/part001-tab-classifier.onnx')">
     <Link>AIModels/part001-tab-classifier.onnx</Link>
     <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
   </Content>
