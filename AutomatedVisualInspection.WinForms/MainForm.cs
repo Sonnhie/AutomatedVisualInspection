@@ -11,11 +11,12 @@ namespace AutomatedVisualInspection.WinForms
     public partial class MainForm : Form
     {
         private readonly ICameraService _cameraService = new CameraService();
+
         private readonly PartPresenceTracker _presenceTracker = new();
         private bool _previewInFlight;
         private int _previewGeneration;
 
-        private readonly BindingList<InspectionDataResult> _inspectionResults = new();
+        private readonly BindingList<InspectionDataResult> _inspectionResults = [];
         private readonly string _datasetRoot = Path.Combine(
             Environment.GetFolderPath(
                 Environment.SpecialFolder.CommonApplicationData),

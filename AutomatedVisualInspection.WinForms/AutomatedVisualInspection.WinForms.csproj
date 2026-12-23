@@ -21,12 +21,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="UserControls\" />
+    <Folder Include="Assets\img\" />
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="../AIModels/part001-tab-classifier.onnx"
-             Condition="Exists('$(MSBuildProjectDirectory)/../AIModels/part001-tab-classifier.onnx')">
+    <Content Include="../AIModels/part001-tab-classifier.onnx" Condition="Exists('$(MSBuildProjectDirectory)/../AIModels/part001-tab-classifier.onnx')">
       <Link>AIModels/part001-tab-classifier.onnx</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>

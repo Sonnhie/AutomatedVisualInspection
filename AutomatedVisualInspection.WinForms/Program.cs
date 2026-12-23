@@ -1,5 +1,6 @@
 using AutomatedVisualInspection.Core.Interfaces;
 using AutomatedVisualInspection.Vision.Cameras;
+using AutomatedVisualInspection.WinForms.Forms;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace AutomatedVisualInspection.WinForms
@@ -21,10 +22,10 @@ namespace AutomatedVisualInspection.WinForms
 
             var service = new ServiceCollection();
             service.AddSingleton<ICameraService, CameraService>();
-            service.AddTransient<MainForm>();
+            service.AddTransient<RootForm>();
             using var provider = service.BuildServiceProvider();
 
-            Application.Run(provider.GetRequiredService<MainForm>());
+            Application.Run(provider.GetRequiredService<RootForm>());
         }
     }
 }
